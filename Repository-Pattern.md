@@ -15,7 +15,6 @@
 >
 >  * What do you mean a **Repository** ? We can think of Repository as an encapsulation of functions which handle the fetching and persisting of our DomainObjects. A repository is a class which handles all of CRUD responsibilities and also validation often referred as persistence.
 
-The intent of the repository pattern is to move the resposibility of how to interact with our data from our controllers to our repositories. 
 
 Let's say you wanted to use a method or a subroutine that someone else has written because it performs some function that you need, but you cannot incorporate the routine directly into your program;
 
@@ -25,9 +24,9 @@ Or simply the interface or the way of calling the routine is not exactly consist
 
 ***
 
-### Steps to implementing the adapter pattern. 
+### Steps to implementing the Repository pattern. 
 
-> **AGENDA** : The Adapter pattern allows otherwise incompatible classes to work together by converting the interface of one class into an interface expected by the clients. 
+> **AGENDA** : The intent of the Repository pattern is to move the responsibility of how to interact with our database domainObject from our controllers to our repositories; To centralize/encapsulate our common data access functionality. 
 
 1. First we **identify the component(s)** that want to be accommodated (i.e. **the client**), and the component that needs to adapt (i.e. **the adaptee**).
 
