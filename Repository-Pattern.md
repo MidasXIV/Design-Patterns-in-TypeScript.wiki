@@ -10,7 +10,11 @@
 
 ### The easiest way to understand the intent of the Adapter pattern is to look at how controllers are generally written.
 
-First before we get to common controller implementations lets discuss common Jargons I encountered while trying to understand the pattern myself;
+> Before we get to common controller implementations lets discuss common Jargons I encountered while trying to understand the pattern myself;
+>   * What exactly is a **Controller** ? We can think of a Controller as a piece of code that executes when we reach an API endpoint; for example it is the function that executes when we make a GET request to a `https://our-api.com/domainObject/{id}` to fetch a domainObject (could be your Product, User etc. ) by Id.
+>
+>  * What do you mean a **Repository** ? We can think of Repository as an encapsulation of functions which handle the fetching and persisting of our DomainObjects. A repository is a class which handles all of CRUD responsibilities and also validation often referred as persistence.
+
 The intent of the repository pattern is to move the resposibility of how to interact with our data from our controllers to our repositories. 
 
 Let's say you wanted to use a method or a subroutine that someone else has written because it performs some function that you need, but you cannot incorporate the routine directly into your program;
