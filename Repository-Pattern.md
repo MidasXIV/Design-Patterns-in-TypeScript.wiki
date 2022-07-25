@@ -29,9 +29,11 @@ Or simply the interface or the way of calling the routine is not exactly consist
 
 1. First we examine our **controller(s)** and see the responsibilities it has, make note of responsibilities like *fetching data from database*, *massaging retrieved data info to desired response*, *validating the request objects made to the endpoint*.
 
-2. Then identify the **domainObject(s)** that the controller requires.
+2. Then identify the **domainObject(s)** that the controller requires. This will include User, Products etc. which are stored in your database.
 
-3. **Design a adapter/wrapper class** that can match the adaptee functions to the client's requirements.
+3. **Design an interface(s)** for your **Repository** this should define expected behavior of our repositories (Designing an interface is inline with the Liskov's Substitution Principle). This will mainly define CRUD methods. Note each domainObject should have it's own Repository (Single responsibility principle).
+
+4. Create a **concrete** class(es) that implement the interface described in the step above. This will be our repository, as you can see just by doing this we shield our controller from the implementation details of fetching / persisting data to our database.
 
 4. The **adapter/wrapper** class "**has a**" instance of the **adaptee class**.
 
