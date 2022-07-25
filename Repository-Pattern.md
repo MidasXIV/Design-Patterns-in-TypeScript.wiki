@@ -57,16 +57,17 @@ There are actually two types of Adapter patterns:
 
 ***
 
-<h3 align="center">When to use Repository pattern over</h3>
+<h3 align="center">When to use Repository pattern</h3>
 
 <h5 align="center">
-When there's <b>preexisting</b> classes. (client and adaptee class)<br>
-When there's a client class-interface the adapter must be designed to.
+Repository pattern is great to separate our data access layer form our controllers, which belong to the Application Layer.
 </h5>
 
-<h6 align="center">To keep this article very simple and concise I'll try not to overload the article with other patterns.But at a very high level the <b>Facade</b> and the Adapter pattern seem similar. As they both have preexisting classes and at a high level we do create a wrapper class.<br>
-But ultimately what you should keep in mind A Facade simplifies an interface while an Adapter converts a preexisting interface into another interface.<br>
-More about Facade pattern in the next articles.</h6>
+* Minimizes duplicate query logic.
+> The Repository pattern may be beneficial when your controller deals with multiple domain entities or when multiple controllers access the same domain entities and lot of the data access code is repeated. An extra layer of abstraction in this case can help you to eliminate duplication of query logic.
+
+* Promotes testability (mocking data will be much simpler and easier) / You can use Dependency Injection - 
+> The interface you create for your repository can be passed as an expected input to your Controller. Then you can make a fake-repository object (with in memory mock data ) which implements that interface. This eliminates the need to rely on a database for testing.
 
 ***
 
