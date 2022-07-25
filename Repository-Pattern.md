@@ -35,11 +35,9 @@ Or simply the interface or the way of calling the routine is not exactly consist
 
 4. Create a **concrete** class(es) that implement the interface described in the step above. This will be our repository, as you can see just by doing this we shield our controller from the implementation details of fetching / persisting data to our database.
 
-4. The **adapter/wrapper** class "**has a**" instance of the **adaptee class**.
+5. The **Repository** class(es) are passed to our **controller**.
 
-5. The **adapter/wrapper** class "**maps**" the client interface to the **adaptee interface**.
-
-6. The client uses the **new** interface.
+6. Refactor our **controller** class using the **repository(s)** passed to it.
 
 ***
 
@@ -59,7 +57,7 @@ There are actually two types of Adapter patterns:
 
 ***
 
-<h3 align="center">When to use Adapter pattern over <b>other patterns</b></h3>
+<h3 align="center">When to use Repository pattern over</h3>
 
 <h5 align="center">
 When there's <b>preexisting</b> classes. (client and adaptee class)<br>
