@@ -66,8 +66,10 @@ Repository pattern is great to separate our data access layer form our controlle
 * Minimizes duplicate query logic.
 > The Repository pattern may be beneficial when your controller deals with multiple domain entities or when multiple controllers access the same domain entities and lot of the data access code is repeated. An extra layer of abstraction in this case can help you to eliminate duplication of query logic.
 
-* Promotes testability (mocking data will be much simpler and easier) / You can use Dependency Injection - 
+* Promotes testability (mocking data will be much simpler and easier) / You can use Dependency Injection.
 > The interface you create for your repository can be passed as an expected input to your Controller. Then you can make a fake-repository object (with in memory mock data ) which implements that interface. This eliminates the need to rely on a database for testing.
+
+* Repository patterns need not be used only for data access to our databases but can also be used to access other services.
 
 ***
 
