@@ -62,3 +62,7 @@ References
 
 * https://khalilstemmler.com/articles/typescript-domain-driven-design/repository-dto-mapper/
 * https://khalilstemmler.com/articles/tutorials/dependency-injection-inversion-explained/
+
+Personal Use-case
+> Here's a messy PR where I try to refactor an existing controller to use a Repository pattern and also has Jest for tests.
+* https://github.com/MidasXIV/anavrin/pull/75
