@@ -15,3 +15,8 @@ Single Repository which contains multiple projects/repositories. Netflix, Google
 * Git operations are slow.
 * Tight coupling happens.
 * Pipeline issues.
+
+# Creating a Monorepo.
+
+1. Using NX Monorepo.
+* Create a new workspace: `npx create-nx-workspace <workspace name>`
