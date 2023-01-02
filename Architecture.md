@@ -29,6 +29,7 @@
         this.usePopupTemplateFieldsInfo
       );```
 2. `componentWillRender`
+   * barChartInternalModel is created.
    ```TSX
     const barChartInternalModelProps: BarChartInternalModelProps = {
       config: this.currentConfig,
@@ -41,4 +42,16 @@
       changedFormat: this.formatChanged,
       guideOpts
     };
+   ```
+   * barChartInternalModel -> 'dataProps', 'seriesProps', 'guideProps', 'formatProps'
+   * `this.barChartInternalModel.setupAsyncValues`
+
+3. `featureLayerFieldsInfo` is then passed to BarChartState in render which is then passed to `render` -> `renderFlowPanel`.
+
+   ```TSX
+   <Host>
+      <BarChartTunnel.Provider state={barChartState}>
+         <arcgis-charts-config-bar-chart-data></arcgis-charts-config-bar-chart-data>
+       </BarChartTunnel.Provider>
+   </Host>
    ```
