@@ -2,6 +2,8 @@
 
 * `arcgis-charts-config-components/src/components/arcgis-charts-config-create-flow/arcgis-charts-config-create-flow.tsx` creates `arcgis-charts-config-bar-chart`.
 
+***
+
 `arcgis-charts-config-bar-chart` creation.
 
 ```TSX
@@ -15,3 +17,28 @@
    seriesColor={this.seriesColor as Map<number, ISimpleFillSymbol>}
 />
 ```
+
+***
+
+1. `componentWillLoad`
+   * configChange; getDefaultBarChart(dataSource);
+   * usePopupTemplateFieldsInfoChange -> updateFetchFeatureLayerFieldsInfo -> 
+    ```TSX
+     this.featureLayerFieldsInfo = await getFieldsByFeatureLayerSource(
+        featureLayerProp,
+        this.usePopupTemplateFieldsInfo
+      );```
+2. `componentWillRender`
+   ```TSX
+    const barChartInternalModelProps: BarChartInternalModelProps = {
+      config: this.currentConfig,
+      featureLayer: this.featureLayer,
+      featureLayerFieldsInfo: this.featureLayerFieldsInfo,
+      selectedSeries: this.selectedSeries,
+      changedDataProp: this.dataPropsChanged,
+      changedSeriesProp: this.seriesPropsChanged,
+      changedGuide: this.guidesChanged,
+      changedFormat: this.formatChanged,
+      guideOpts
+    };
+   ```
