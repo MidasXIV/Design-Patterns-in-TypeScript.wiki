@@ -55,3 +55,50 @@
        </BarChartTunnel.Provider>
    </Host>
    ```
+
+
+*** 
+
+## State Management with State Tunnel in StencilJS
+
+`npm install --save @stencil/state-tunnel`
+
+1. Create the Tunnel
+```TSX
+import { createProviderConsumer } from '@stencil/state-tunnel';
+export interface State {
+  username: string;
+}
+export default createProviderConsumer <
+  State >
+  ({
+    username: null,
+  },
+  (subscribe, child) => (
+    <context-consumer subscribe={subscribe} renderer={child} />
+  ));
+```
+2. Pass State to the Tunnel
+
+```TSX
+import Tunnel from '../data/user';
+...
+<Tunnel.Provider state={state}>
+  <ion-nav />
+</Tunnel.Provider>
+
+```
+
+> The important part here is that any child of <Tunnel.Provider>, at any level of nesting, will be able to access data/methods from the tunnel.
+
+3. Consume State from the Tunnel
+
+```TSX
+export class AppProfile {
+  @Element() el: AppProfile;
+  @Prop() username: string;
+}
+Tunnel.injectProps(AppProfile, ['username']);
+```
+
+> The injectProps method requires that the component has an @Element decorator (otherwise it can't inject the prop), and then we use the @Prop to hold the data that is being passed in through the tunnel.
