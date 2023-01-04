@@ -1,3 +1,8 @@
+arcgis-charts-config-select-chart-type-popover.tsx:onChartTypeClick
+arcgis-charts-config-create-flow.tsx:onSelectChartTypeChange
+
+***
+
 * `arcgis-charts-app-container/components/arcgis-charts-app-container.tsx` creates `arcgis-charts-bar-chart`.
 
 * `arcgis-charts-config-components/src/components/arcgis-charts-config-create-flow/arcgis-charts-config-create-flow.tsx` creates `arcgis-charts-config-bar-chart`.
