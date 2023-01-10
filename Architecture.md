@@ -107,3 +107,12 @@ Tunnel.injectProps(AppProfile, ['username']);
 ```
 
 > The injectProps method requires that the component has an @Element decorator (otherwise it can't inject the prop), and then we use the @Prop to hold the data that is being passed in through the tunnel.
+
+
+***
+
+The internal Model is responsible the "state" of flow panel pages; Meaning all methods and props in the "Data" / "Axes" / "Guide" panel gets it's data from the internal model.
+
+![image](https://user-images.githubusercontent.com/24829816/211531532-829b0ad0-9f24-4a24-bde8-07089bfa7c0e.png)
+![image](https://user-images.githubusercontent.com/24829816/211531713-6666aeae-2ce3-43f6-a93c-f7ac25399322.png)
+
