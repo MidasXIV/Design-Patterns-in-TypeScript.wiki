@@ -116,3 +116,7 @@ The internal Model is responsible the "state" of flow panel pages; Meaning all m
 ![image](https://user-images.githubusercontent.com/24829816/211531532-829b0ad0-9f24-4a24-bde8-07089bfa7c0e.png)
 ![image](https://user-images.githubusercontent.com/24829816/211531713-6666aeae-2ce3-43f6-a93c-f7ac25399322.png)
 
+
+***
+
+How is data passed to chart
