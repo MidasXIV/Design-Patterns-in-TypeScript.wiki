@@ -11,4 +11,5 @@
    * ![image](https://user-images.githubusercontent.com/24829816/210998644-7fd60955-e5ff-4372-a468-b800f8d3a46c.png)
    * ![image](https://user-images.githubusercontent.com/24829816/210998871-33867c82-b624-4ff0-bff3-3ec53ac54b1c.png)
 
-3. 
+3. Method to fetch fields from featureLayers
+![image](https://user-images.githubusercontent.com/24829816/211543608-f11eb45b-c21c-4c58-9a71-d0eaecb7bd02.png)
