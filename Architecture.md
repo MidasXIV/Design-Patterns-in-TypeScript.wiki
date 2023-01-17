@@ -131,3 +131,5 @@ this.processing = createChart({
 ```
 ![image](https://user-images.githubusercontent.com/24829816/212895201-9637c25b-b35f-4d06-b92d-a73f60b04229.png)
 ![image](https://user-images.githubusercontent.com/24829816/212908948-5779cf5a-3c87-421a-aa67-dbb41bd0e243.png)
+![image](https://user-images.githubusercontent.com/24829816/212913066-fb9df6e1-66ea-4c06-9bae-d22696a88abc.png)
+![image](https://user-images.githubusercontent.com/24829816/212913487-ce70d8d6-2478-426d-b50b-362739191688.png)
