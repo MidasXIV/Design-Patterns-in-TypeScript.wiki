@@ -120,3 +120,14 @@ The internal Model is responsible the "state" of flow panel pages; Meaning all m
 ***
 
 How is data passed to chart
+* `arcgis-charts-scatter-plot` calls createChart 
+```TSX
+this.processing = createChart({
+          chartContainer: this.chartRef,
+          chartConfig: this.config as WebChart,
+          options: chartOptions,
+          globalOptions: gatherComponentGlobalOptions(this)
+        });
+```
+![image](https://user-images.githubusercontent.com/24829816/212895201-9637c25b-b35f-4d06-b92d-a73f60b04229.png)
+![image](https://user-images.githubusercontent.com/24829816/212908948-5779cf5a-3c87-421a-aa67-dbb41bd0e243.png)
