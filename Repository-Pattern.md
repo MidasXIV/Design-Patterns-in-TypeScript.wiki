@@ -2,7 +2,7 @@
   <h1 align="center">Repository Pattern</h1>
 </p>
 
-> The Repository Pattern is an encapsulation of **classes** which are responsible for the **data access logic** of your application. Implementing a Repository Pattern helps us write cleaner controllers with only a **single responsibility** thereby allowing us to decouple the logic of fetching / persisting our data from our controllers.
+> The Repository Pattern is a design pattern that involves creating an abstraction layer between the **data access logic** and the rest of the application. The **Repository class** is responsible for managing the data access logic, and it shields the rest of the application from the implementation details of how data is retrieved and stored. The Repository Pattern is an encapsulation of these **classes**. Implementing a Repository Pattern helps to keep controllers (or other components) focused on a single responsibility by abstracting away the data access logic, which can often be complex and error-prone. By separating the concerns of data access and business logic, the application can be more modular, testable, and maintainable.
 
 ##### Repository pattern are often described as modification of a Façade pattern, this is because similar to a façade pattern implementation the repositories created using the repository patterns return an object that provide a simplified interface to a larger body of code, which in our case is to perform complex data access logic ( such as perform validation on incoming data to be stored in database, create if entry doesn't exist etc. ) and also retrieval of database objects.
 
@@ -11,7 +11,9 @@
 > Before we get to common controller implementations lets discuss common Jargons I encountered while trying to understand the pattern myself;
 >   * What exactly is a **Controller** ? We can think of a Controller as a piece of code that executes when we reach an API endpoint; for example it is the function that executes when we make a GET request to a `https://our-api.com/domainObject/{id}` to fetch a domainObject (could be your Product, User etc. ) by Id.
 >
->  * What do you mean a **Repository** ? We can think of Repository as an encapsulation of functions which handle the fetching and persisting of our DomainObjects. A repository is a class which handles all of CRUD responsibilities and also validation often referred as persistence.
+>  * What do you mean a **Repository** ? We can think of Repository as an encapsulation of functions which handle the fetching and persisting of our DomainObjects. A repository is a class which handles all of CRUD (Create, Read, Update, Delete) responsibilities and also validation often referred as persistence.
+
+> It's worth noting that the responsibilities of a controller and repository may vary depending on the specific architecture and design of the application, but in general, the controller handles the flow of data between the user and the application, while the repository handles the data access logic.
 
 ***
 
