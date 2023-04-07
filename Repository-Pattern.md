@@ -118,7 +118,7 @@ Repository pattern is great to separate our data access layer form our controlle
 * Promotes testability (mocking data will be much simpler and easier) / You can use Dependency Injection.
 > The interface you create for your repository can be passed as an expected input to your Controller. Then you can make a fake-repository object (with in memory mock data ) which implements that interface. This eliminates the need to rely on a database for testing.
 
-* Repository patterns need not be used only for data access to our databases but can also be used to access other services.
+* It's worth noting that while the Repository Pattern is often associated with database access, it can also be used to abstract access to other services or external resources, such as web services or file systems. This can help make code more modular and easier to maintain, as well as promoting separation of concerns.
 
 ***
 
