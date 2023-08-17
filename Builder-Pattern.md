@@ -22,17 +22,28 @@ Or simply the interface or the way of calling the routine is not exactly consist
 
 > **AGENDA** : The Adapter pattern allows otherwise incompatible classes to work together by converting the interface of one class into an interface expected by the clients. 
 
-1. First we **identify the component(s)** that want to be accommodated (i.e. **the client**), and the component that needs to adapt (i.e. **the adaptee**).
+1. First we **Identify the complex object(s)** you want to create. Define its attributes, properties, and possible configurations. This is the object that the builder will construct.
 
-2. Then **identify the interface** that the client requires.
+2. Then **identify the Builder Interface**, Design an abstract interface or class that defines the methods for constructing and configuring the parts of the complex object. These methods should cover various aspects of object creation.
 
-3. **Design a adapter/wrapper class** that can match the adaptee functions to the client's requirements.
+3. **Create one or more concrete classes** that implement the builder interface. Each concrete builder should provide methods to build different parts of the complex object and assemble them.
 
 4. The **adapter/wrapper** class "**has a**" instance of the **adaptee class**.
 
 5. The **adapter/wrapper** class "**maps**" the client interface to the **adaptee interface**.
 
 6. The client uses the **new** interface.
+
+
+Create the Director (Optional): Consider implementing a director class that coordinates the construction process using a builder. The director can provide a higher-level interface for building objects and managing the order of construction steps.
+
+Client Code: In the client code, create an instance of the builder you want to use. Use the builder's methods to set the attributes and configurations of the complex object.
+
+Build the Object: Call the builder's methods to construct the complex object step by step. The builder handles the construction details, ensuring that the final object is properly initialized.
+
+Obtain the Result: After constructing the object, use a method provided by the builder to obtain the final product. This method should return the fully constructed and configured complex object.
+
+Use the Complex Object: Once you have the constructed complex object, you can use it as needed within your application.
 
 ***
 
