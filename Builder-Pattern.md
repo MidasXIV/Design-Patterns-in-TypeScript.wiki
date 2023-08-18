@@ -46,31 +46,15 @@ In summary, the Builder pattern's ability to encapsulate construction and config
 > **AGENDA** : The Adapter pattern allows otherwise incompatible classes to work together by converting the interface of one class into an interface expected by the clients. 
 
 1. First we **Identify the complex object(s)** you want to create. Define its attributes, properties, and possible configurations. This is the object that the builder will construct.
-
-2. Then **identify the Builder Interface**, Design an abstract interface or class that defines the methods for constructing and configuring the parts of the complex object. These methods should cover various aspects of object creation.
-
-3. **Create one or more concrete classes** that implement the builder interface. Each concrete builder should provide methods to build different parts of the complex object and assemble them.
-
-4. Create the Director (Optional): Consider implementing a director class that coordinates the construction process using a builder. The director can provide a higher-level interface for building objects and managing the order of construction steps.
-
-5. Client Code: In the client code, create an instance of the builder you want to use. Use the builder's methods to set the attributes and configurations of the complex object.
-
-6. Build the Object: Call the builder's methods to construct the complex object step by step. The builder handles the construction details, ensuring that the final object is properly initialized.
-
-7. Obtain the Result: After constructing the object, use a method provided by the builder to obtain the final product. This method should return the fully constructed and configured complex object.
-
-> Use the Complex Object: Once you have the constructed complex object, you can use it as needed within your application.
-
-***
-
-
-### Example
 ```TS
 // Step 1: Define the Product
 class Car {
   constructor(public make: string, public model: string, public year: number) {}
 }
+```
 
+2. Then **identify the Builder Interface**, Design an abstract interface or class that defines the methods for constructing and configuring the parts of the complex object. These methods should cover various aspects of object creation.
+```TS
 // Step 2: Create the Builder Interface
 interface CarBuilder {
   setMake(make: string): void;
@@ -78,7 +62,10 @@ interface CarBuilder {
   setYear(year: number): void;
   build(): Car;
 }
+```
 
+3. **Create one or more concrete classes** that implement the builder interface. Each concrete builder should provide methods to build different parts of the complex object and assemble them.
+```TS
 // Step 3: Implement Concrete Builders
 class SedanBuilder implements CarBuilder {
   private car: Car;
@@ -103,20 +90,34 @@ class SedanBuilder implements CarBuilder {
     return this.car;
   }
 }
+```
 
+4. Create the Director (Optional): Consider implementing a director class that coordinates the construction process using a builder. The director can provide a higher-level interface for building objects and managing the order of construction steps.
+
+5. Client Code: In the client code, create an instance of the builder you want to use. Use the builder's methods to set the attributes and configurations of the complex object.
+```TS
 // Step 5: Client Code
 const sedanBuilder = new SedanBuilder();
 sedanBuilder.setMake("Toyota");
 sedanBuilder.setModel("Camry");
 sedanBuilder.setYear(2022);
+```
 
+6. Build the Object: Call the builder's methods to construct the complex object step by step. The builder handles the construction details, ensuring that the final object is properly initialized.
+```TS
 // Step 6: Build the Object
 const car: Car = sedanBuilder.build();
+```
 
+7. Obtain the Result: After constructing the object, use a method provided by the builder to obtain the final product. This method should return the fully constructed and configured complex object.
+```TS
 // Step 7: Obtain the Result
 console.log(car);
-
 ```
+
+> Use the Complex Object: Once you have the constructed complex object, you can use it as needed within your application.
+
+***
 
 ### Types of Adapter Pattern
 
