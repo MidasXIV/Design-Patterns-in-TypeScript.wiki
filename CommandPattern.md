@@ -115,33 +115,11 @@ registry.run(greetCommand);
 
 Here are a few design patterns that are similar to the Command pattern, along with explanations of when to use the Command pattern over each of them:
 
-1. **Observer Pattern:**
-   - Observer Pattern is used to establish a one-to-many dependency between objects, where changes in one object trigger updates in dependent objects.
-   - Use Command Pattern over Observer Pattern when you need to encapsulate and manage actions or behaviors associated with user commands, especially when undo/redo and parameterization are essential.
-
-2. **Strategy Pattern:**
+1. **Strategy Pattern:**
    - Strategy Pattern defines a family of interchangeable algorithms, allowing clients to switch between different strategies without altering their code.
    - Use Command Pattern over Strategy Pattern when you want to encapsulate user actions as distinct objects, enabling undo/redo and command history management.
+   - Similarity: Both patterns encapsulate behaviors in separate objects.
+   - Applicability: Strategy Pattern is about selecting algorithms dynamically. Use Command Pattern when you need to encapsulate user actions as distinct executable commands.
 
-3. **Template Method Pattern:**
-   - Template Method Pattern defines the structure of an algorithm and lets subclasses implement specific steps of that algorithm.
-   - Use Command Pattern over Template Method Pattern when you need to encapsulate and manage user actions with more flexibility, allowing for dynamic execution and parameterization.
-
-4. **Chain of Responsibility Pattern:**
-   - Chain of Responsibility Pattern establishes a chain of objects that can process incoming requests, with each object in the chain having the ability to either handle the request or pass it to the next object.
-   - Use Command Pattern over Chain of Responsibility Pattern when you want to encapsulate user actions as separate command objects, enabling the execution of specific actions and maintaining command history.
-
-5. **Visitor Pattern:**
-   - Visitor Pattern separates an algorithm from the object structure on which it operates, allowing new operations to be added without modifying the classes of the elements.
-   - Use Command Pattern over Visitor Pattern when you need to encapsulate user actions as executable commands, providing a way to store, execute, and manage commands.
-
-6. **State Pattern:**
-   - State Pattern allows an object to change its behavior when its internal state changes, enabling the object to appear as if it has changed its class.
-   - Use Command Pattern over State Pattern when you want to encapsulate and manage user actions as separate command objects, especially when undo/redo functionality is required.
-
-7. **Interpreter Pattern:**
-   - Interpreter Pattern defines a grammar for interpreting a language and provides an interpreter to execute the grammar.
-   - Use Command Pattern over Interpreter Pattern when you need to encapsulate and execute user actions with parameterization and command history, without the need for language interpretation.
-
-In summary, while these design patterns share some similarities with the Command pattern, the Command pattern is particularly suitable for encapsulating user actions as command objects, supporting undo/redo, parameterization, and history management. It provides a structured approach to managing user interactions in scenarios where user commands need to be treated as first-class objects in the application's design.
+In summary, while these design patterns share some similarities with the Command pattern, the Command pattern provides a structured approach to managing user interactions in scenarios where user commands need to be treated as first-class objects in the application's design.
 
