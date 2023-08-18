@@ -8,8 +8,6 @@
 
 ### The easiest way to understand the intent of the Command pattern is to look at examples of where it is useful.
 
-**Example Scenario: Discord Bot Command Handling**
-
 Imagine you're the creator of a popular Discord bot that adds exciting features to servers. Users interact with your bot by sending messages, and you want to enhance their experience by introducing a range of slash commands, each triggering a specific action. To achieve this, you decide to apply the Command pattern.
 
 In this scenario, the Command pattern becomes a powerful tool for efficiently managing and executing user requests. Here's how it unfolds:
@@ -123,3 +121,95 @@ Here are a few design patterns that are similar to the Command pattern, along wi
 
 In summary, while these design patterns share some similarities with the Command pattern, the Command pattern provides a structured approach to managing user interactions in scenarios where user commands need to be treated as first-class objects in the application's design.
 
+***
+
+Certainly! Let's use a simple example involving a TV remote control to illustrate the Command pattern and the differences between the Invoker and Receiver.
+
+**Example: Command Pattern for TV Remote Control**
+
+In this scenario, we'll model a TV remote control using the Command pattern. The remote control can perform two actions: turning the TV on and off, and changing the channel.
+
+1. **Receiver:**
+   The Receiver is the object that knows how to perform the actual actions. In this case, the TV is the Receiver. It has methods to turn itself on and off, as well as methods to change the channel.
+
+```typescript
+class TV {
+  turnOn() {
+    console.log('TV is turned on');
+  }
+
+  turnOff() {
+    console.log('TV is turned off');
+  }
+
+  changeChannel(channel: number) {
+    console.log(`TV channel changed to ${channel}`);
+  }
+}
+```
+
+2. **Command:**
+   The Command is an interface that defines the contract for executing actions. Each concrete command class will implement this interface and encapsulate a specific action. In our example, we'll define two commands: `TurnOnCommand` and `ChangeChannelCommand`.
+
+```typescript
+interface Command {
+  execute(): void;
+}
+
+class TurnOnCommand implements Command {
+  constructor(private tv: TV) {}
+
+  execute() {
+    this.tv.turnOn();
+  }
+}
+
+class ChangeChannelCommand implements Command {
+  constructor(private tv: TV, private channel: number) {}
+
+  execute() {
+    this.tv.changeChannel(this.channel);
+  }
+}
+```
+
+3. **Invoker:**
+   The Invoker is responsible for invoking the command and managing its execution. In our case, the remote control acts as the Invoker. It has a slot for holding the command and a method to trigger the command's execution.
+
+```typescript
+class RemoteControl {
+  private slot: Command | null = null;
+
+  setCommand(command: Command) {
+    this.slot = command;
+  }
+
+  pressButton() {
+    if (this.slot) {
+      this.slot.execute();
+    }
+  }
+}
+```
+
+**Usage:**
+
+Now, let's put everything together and see how the Command pattern works with the TV remote control.
+
+```typescript
+const tv = new TV();
+const turnOnCommand = new TurnOnCommand(tv);
+const changeChannelCommand = new ChangeChannelCommand(tv, 3);
+
+const remoteControl = new RemoteControl();
+
+remoteControl.setCommand(turnOnCommand);
+remoteControl.pressButton(); // Output: TV is turned on
+
+remoteControl.setCommand(changeChannelCommand);
+remoteControl.pressButton(); // Output: TV channel changed to 3
+```
+
+In this example, the TV (Receiver) knows how to perform actions, the `TurnOnCommand` and `ChangeChannelCommand` (Commands) encapsulate these actions, and the RemoteControl (Invoker) triggers the execution of the commands.
+
+The key difference between the Invoker and Receiver is that the Invoker manages the commands and decides when to execute them, while the Receiver actually performs the actions defined by the commands.
