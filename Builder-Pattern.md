@@ -28,24 +28,72 @@ Or simply the interface or the way of calling the routine is not exactly consist
 
 3. **Create one or more concrete classes** that implement the builder interface. Each concrete builder should provide methods to build different parts of the complex object and assemble them.
 
-4. The **adapter/wrapper** class "**has a**" instance of the **adaptee class**.
+4. Create the Director (Optional): Consider implementing a director class that coordinates the construction process using a builder. The director can provide a higher-level interface for building objects and managing the order of construction steps.
 
-5. The **adapter/wrapper** class "**maps**" the client interface to the **adaptee interface**.
+5. Client Code: In the client code, create an instance of the builder you want to use. Use the builder's methods to set the attributes and configurations of the complex object.
 
-6. The client uses the **new** interface.
+6. Build the Object: Call the builder's methods to construct the complex object step by step. The builder handles the construction details, ensuring that the final object is properly initialized.
 
+7. Obtain the Result: After constructing the object, use a method provided by the builder to obtain the final product. This method should return the fully constructed and configured complex object.
 
-Create the Director (Optional): Consider implementing a director class that coordinates the construction process using a builder. The director can provide a higher-level interface for building objects and managing the order of construction steps.
-
-Client Code: In the client code, create an instance of the builder you want to use. Use the builder's methods to set the attributes and configurations of the complex object.
-
-Build the Object: Call the builder's methods to construct the complex object step by step. The builder handles the construction details, ensuring that the final object is properly initialized.
-
-Obtain the Result: After constructing the object, use a method provided by the builder to obtain the final product. This method should return the fully constructed and configured complex object.
-
-Use the Complex Object: Once you have the constructed complex object, you can use it as needed within your application.
+> Use the Complex Object: Once you have the constructed complex object, you can use it as needed within your application.
 
 ***
+
+
+### Example
+```TS
+// Step 1: Define the Product
+class Car {
+  constructor(public make: string, public model: string, public year: number) {}
+}
+
+// Step 2: Create the Builder Interface
+interface CarBuilder {
+  setMake(make: string): void;
+  setModel(model: string): void;
+  setYear(year: number): void;
+  build(): Car;
+}
+
+// Step 3: Implement Concrete Builders
+class SedanBuilder implements CarBuilder {
+  private car: Car;
+
+  constructor() {
+    this.car = new Car("Unknown", "Unknown", 0);
+  }
+
+  setMake(make: string): void {
+    this.car.make = make;
+  }
+
+  setModel(model: string): void {
+    this.car.model = model;
+  }
+
+  setYear(year: number): void {
+    this.car.year = year;
+  }
+
+  build(): Car {
+    return this.car;
+  }
+}
+
+// Step 5: Client Code
+const sedanBuilder = new SedanBuilder();
+sedanBuilder.setMake("Toyota");
+sedanBuilder.setModel("Camry");
+sedanBuilder.setYear(2022);
+
+// Step 6: Build the Object
+const car: Car = sedanBuilder.build();
+
+// Step 7: Obtain the Result
+console.log(car);
+
+```
 
 ### Types of Adapter Pattern
 
