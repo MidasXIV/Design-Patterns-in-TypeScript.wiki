@@ -1,43 +1,14 @@
 <p>
-  <h1 align="center">Builder Pattern</h1>
+  <h1 align="center">Prototype Pattern</h1>
 </p>
 
-> The intent of the Builder Pattern is to facilitate the construction of complex objects by separating the **construction process** from the actual **representation**. By using the Builder Pattern, you can simplify the process of creating complex objects, reduce constructor overloading, and improve the maintainability of your codebase. It's particularly beneficial when dealing with objects that have multiple optional or mandatory parameters and require multiple steps to be properly configured and created.
-
-##### In essence, the Builder Pattern provides a structured approach to constructing objects, making your code more organized, flexible, and easier to read. It's a valuable tool in your design pattern toolbox when dealing with complex object creation scenarios.
+> The Prototype pattern is a creational design pattern that focuses on creating new objects by copying or cloning existing instances, known as prototypes. It allows you to create new objects that are initially similar to existing ones, making use of a prototype object as a template. This pattern is particularly useful when creating objects is costly in terms of resources or time, and you want to avoid the overhead of repeatedly creating objects from scratch.
 
 ***
 
-### The easiest way to understand the intent of the Builder pattern is to look at examples of where it is useful.
+### The easiest way to understand the intent of the Prototype pattern is to look at examples of where it is useful.
 
-Let's say you wanted to use a method or a subroutine that someone else has written because it performs some function that you need, but you cannot incorporate the routine directly into your program;
-
-As it maybe a third party software so you cannot make changes to their code and also you don’t want to solve the problem by changing your existing code. 
-
-Or simply the interface or the way of calling the routine is not exactly consistent or equivalent to the way that is related objects need to use it.
-The Builder pattern can be a valuable asset in various scenarios within large enterprise applications, where complexity and flexibility are paramount. Here are some areas where the Builder pattern can shine:
-
-1. **Object Creation and Initialization**: Large enterprise applications often involve creating complex objects with multiple parameters and optional configurations. The Builder pattern can simplify this process by encapsulating the construction and initialization logic, making the code more readable and maintainable.
-
-2. **Configuration Management**: When dealing with intricate system configurations that involve setting up various components with different options, the Builder pattern can help manage and maintain consistent configurations across the application.
-
-3. **Database Query Building**: In applications that rely heavily on database interactions, the Builder pattern can be employed to construct dynamic and complex database queries. This ensures the separation of query construction from the database interactions themselves, leading to cleaner and more organized code.
-
-4. **UI Component Creation**: Building complex user interfaces often requires assembling various UI components with different attributes and configurations. The Builder pattern can streamline this process by providing a structured way to create and arrange UI components.
-
-5. **Document Generation**: In applications that generate reports, documents, or other formatted outputs, the Builder pattern can assist in creating and formatting these documents. It abstracts away the complexities of formatting while allowing for customization.
-
-6. **Data Transformation**: Large enterprise applications often involve data transformation and mapping between different formats or structures. The Builder pattern can aid in constructing transformation pipelines, ensuring data consistency and facilitating the conversion process.
-
-7. **Communication and Integration**: When integrating with external systems, services, or APIs, the Builder pattern can help standardize communication protocols and message formats, making it easier to manage interactions and adapt to changes.
-
-8. **Test Data Generation**: For testing purposes, generating realistic and diverse test data can be challenging. The Builder pattern can be used to create builder objects specifically designed to generate valid and varied test data.
-
-9. **Workflow and Process Orchestration**: When orchestrating complex workflows or processes, the Builder pattern can be applied to build sequences of actions or tasks while allowing for dynamic adjustments and customizations.
-
-10. **Plugin and Extension Systems**: Large applications often support plugins or extensions. The Builder pattern can help define a consistent interface for plugin construction and initialization, ensuring that plugins are integrated seamlessly into the application.
-
-In summary, the Builder pattern's ability to encapsulate construction and configuration processes, manage complexity, and promote flexibility makes it a powerful tool in designing large enterprise applications that require modular, maintainable, and extensible codebases.
+Let's say you are developing a game and need to create various instances of a character class with different attributes and abilities. Instead of creating each character from scratch, you can use the Prototype pattern. You create a prototype instance of the character class and then clone it to create new characters with similar attributes. This approach not only saves resources but also ensures consistency among character instances.
 
 ***
 
@@ -45,77 +16,35 @@ In summary, the Builder pattern's ability to encapsulate construction and config
 
 > **AGENDA** : The Adapter pattern allows otherwise incompatible classes to work together by converting the interface of one class into an interface expected by the clients. 
 
-1. First we **Identify the complex object(s)** you want to create. Define its attributes, properties, and possible configurations. This is the object that the builder will construct.
+1. Prototype: The prototype is an existing object that serves as a blueprint for creating new instances. It defines an interface for cloning itself.
 ```TS
-// Step 1: Define the Product
-class Car {
-  constructor(public make: string, public model: string, public year: number) {}
+interface Prototype {
+    clone(): Prototype;
 }
 ```
 
-2. Then **identify the Builder Interface**, Design an abstract interface or class that defines the methods for constructing and configuring the parts of the complex object. These methods should cover various aspects of object creation.
+2. Concrete Prototype: Concrete prototypes are specific instances of the prototype object. They implement the cloning interface and provide a method to create a copy of themselves.
 ```TS
-// Step 2: Create the Builder Interface
-interface CarBuilder {
-  setMake(make: string): void;
-  setModel(model: string): void;
-  setYear(year: number): void;
-  build(): Car;
+// Concrete prototype class
+class Character implements Prototype {
+    constructor(public name: string, public type: string) {}
+
+    clone(): Prototype {
+        return new Character(this.name, this.type);
+    }
 }
 ```
 
-3. **Create one or more concrete classes** that implement the builder interface. Each concrete builder should provide methods to build different parts of the complex object and assemble them.
+3. Client: The client is responsible for creating new objects by requesting clones of existing prototypes. It interacts with the prototype's cloning mechanism.
 ```TS
-// Step 3: Implement Concrete Builders
-class SedanBuilder implements CarBuilder {
-  private car: Car;
+// Client code
+const originalCharacter = new Character("Warrior", "Knight");
+const clonedCharacter = originalCharacter.clone();
 
-  constructor() {
-    this.car = new Car("Unknown", "Unknown", 0);
-  }
-
-  setMake(make: string): void {
-    this.car.make = make;
-  }
-
-  setModel(model: string): void {
-    this.car.model = model;
-  }
-
-  setYear(year: number): void {
-    this.car.year = year;
-  }
-
-  build(): Car {
-    return this.car;
-  }
-}
+console.log(originalCharacter); // Output: Character { name: 'Warrior', type: 'Knight' }
+console.log(clonedCharacter);   // Output: Character { name: 'Warrior', type: 'Knight' }
 ```
 
-4. Create the Director (Optional): Consider implementing a director class that coordinates the construction process using a builder. The director can provide a higher-level interface for building objects and managing the order of construction steps.
-
-5. Client Code: In the client code, create an instance of the builder you want to use. Use the builder's methods to set the attributes and configurations of the complex object.
-```TS
-// Step 5: Client Code
-const sedanBuilder = new SedanBuilder();
-sedanBuilder.setMake("Toyota");
-sedanBuilder.setModel("Camry");
-sedanBuilder.setYear(2022);
-```
-
-6. Build the Object: Call the builder's methods to construct the complex object step by step. The builder handles the construction details, ensuring that the final object is properly initialized.
-```TS
-// Step 6: Build the Object
-const car: Car = sedanBuilder.build();
-```
-
-7. Obtain the Result: After constructing the object, use a method provided by the builder to obtain the final product. This method should return the fully constructed and configured complex object.
-```TS
-// Step 7: Obtain the Result
-console.log(car);
-```
-
-> Use the Complex Object: Once you have the constructed complex object, you can use it as needed within your application.
 
 ***
 
