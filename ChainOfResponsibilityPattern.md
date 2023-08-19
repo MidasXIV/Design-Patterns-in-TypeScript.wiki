@@ -1,0 +1,101 @@
+<p>
+  <h1 align="center">Chain of responsibility Pattern</h1>
+</p>
+
+> The Chain of Responsibility is a behavioral design pattern that allows you to create a chain of objects, where each object has the ability to handle a certain type of request or task. The request is passed through the chain until it is handled by an appropriate handler or until the end of the chain is reached.
+
+In essence, it let's you pass requests along a chain of handlers; Upon receiving a request, each handler decides either to process the request or to pass it to the next handler in the chain.
+
+***
+
+### The easiest way to understand the intent of the Chain of Responsibility pattern is to look at examples of where it is useful.
+
+Imagine an organization where employees can submit leave requests, and these requests need to be approved at different levels of authority. The Chain of Responsibility pattern can be used to model this scenario.
+
+#### How it works
+* When a request is made, it is passed to the first handler in the chain.
+* The handler examines the request and decides whether it can handle it or not. Along with processing the request, handlers pass the request further along the chain.
+* If the handler can handle the request, it processes the request and completes the task.
+* If the handler cannot handle the request, it passes the request to the next handler in the chain.
+* This process continues until a handler is found that can handle the request or until the end of the chain is reached. ( The request travels along the chain until all handler had the chance to process it )
+* In some variations, A handler can decide not to pass the request further down the chain and effectively stop any further processing. So it's either one handler that process the request or none at all.
+
+***
+
+### Steps to implementing the adapter pattern. 
+
+> **AGENDA** : The chain of responsibility relies on transforming particular behaviors into stand-alone objects called **handlers**. The pattern suggests you link these handlers to a chain, this is done by designing the handler interface such that it has a field for storing a reference to the next handler in the chain. Once we chain these handlers we can streamline processing of the request.
+>
+> * Provides flexibility to dynamically change the chain or add new handlers without affecting the client code.
+> * Supports open/closed principle by allowing new handlers to be added without modifying existing code.
+
+
+1. We start by identifying the *Request*, in this case A leave request represents a request for taking time off.
+```TS
+interface LeaveRequest {
+  days: number;
+  employee: string;
+}
+```
+
+2. Then we identify the interface of the **Handler**, A Handler in this case represent different levels of authority for approving leave requests. For example, there could be handlers for team leads, managers, and HR. Each handler knows if it can approve the request or if it should pass it to the next handler. The interface should have a field to store reference to the next handler.
+```TS
+// 
+abstract class LeaveHandler {
+  protected nextHandler: LeaveHandler | null = null;
+
+  setNextHandler(handler: LeaveHandler): void {
+    this.nextHandler = handler;
+  }
+
+  abstract handleRequest(request: LeaveRequest): void;
+}
+
+class TeamLead extends LeaveHandler {
+  handleRequest(request: LeaveRequest): void {
+    if (request.days <= 2) {
+      console.log(`Team Lead approved ${request.days} days leave for ${request.employee}`);
+    } else if (this.nextHandler) {
+      this.nextHandler.handleRequest(request);
+    }
+  }
+}
+
+class Manager extends LeaveHandler {
+  handleRequest(request: LeaveRequest): void {
+    if (request.days <= 5) {
+      console.log(`Manager approved ${request.days} days leave for ${request.employee}`);
+    } else if (this.nextHandler) {
+      this.nextHandler.handleRequest(request);
+    }
+  }
+}
+
+class HR extends LeaveHandler {
+  handleRequest(request: LeaveRequest): void {
+    console.log(`HR approved ${request.days} days leave for ${request.employee}`);
+  }
+}
+```
+
+3. The **chain** consists of handlers linked in a specific order of authority. The request is passed from one handler to another until it is approved or rejected.
+```TS
+const teamLead = new TeamLead();
+const manager = new Manager();
+const hr = new HR();
+
+teamLead.setNextHandler(manager);
+manager.setNextHandler(hr);
+```
+
+4. The **Client** passes the request to the first handler in the chain.
+```TS
+const leaveRequest: LeaveRequest = { days: 3, employee: "John" };
+teamLead.handleRequest(leaveRequest); // Output: Manager approved 3 days leave for John
+```
+
+In this example, the Chain of Responsibility pattern helps ensure that the leave request is handled by the appropriate authority level, based on the number of days requested.
+
+***
+
+<h3 align="center">When to use Chain of responsibility pattern over <b>other patterns</b></h3>
