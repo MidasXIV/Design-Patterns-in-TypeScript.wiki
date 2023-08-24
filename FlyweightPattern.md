@@ -8,9 +8,7 @@ The essence of the Flyweight pattern is all about **sharing**. When you have a l
 
 ***
 
-### The easiest way to understand the intent of the Chain of Responsibility pattern is to look at examples of where it is useful.
-
-Imagine an organization where employees can submit leave requests, and these requests need to be approved at different levels of authority. The Chain of Responsibility pattern can be used to model this scenario.
+### The easiest way to understand the intent of the Flyweight pattern is to look at examples of where it is useful.
 
 The Flyweight design pattern is beneficial in scenarios where you have a large number of objects that share common properties and can be grouped into intrinsic and extrinsic states. This pattern is useful when you need to conserve memory and reduce the overhead associated with creating and managing many similar objects. Here are some cases where the Flyweight pattern can be beneficial:
 
@@ -36,34 +34,115 @@ The Flyweight design pattern is beneficial in scenarios where you have a large n
 
 Remember that the Flyweight pattern is most effective when there is a significant amount of shared data among objects and when the cost of object creation and management is relatively high. If objects don't share much data or if object creation is inexpensive, the benefits of the Flyweight pattern may be less pronounced.
 
-#### How it works
-* The client code requests a flyweight object from the flyweight factory, providing it with extrinsic data (such as character position).
-* The flyweight factory checks if a flyweight object with the requested intrinsic state (e.g., font type) already exists in its pool.
-* If the flyweight object exists, the factory returns it. If not, the factory creates a new flyweight object and adds it to the pool.
-* The client uses the flyweight object to render the character, with the extrinsic data provided.
-
 ***
 
 ### Steps to implementing the Flyweight pattern. 
 
-> **AGENDA** : The chain of responsibility relies on transforming particular behaviors into stand-alone objects called **handlers**. The pattern suggests you link these handlers to a chain, this is done by designing the handler interface such that it has a field for storing a reference to the next handler in the chain. Once we chain these handlers we can streamline processing of the request.
->
-> * Provides flexibility to dynamically change the chain or add new handlers without affecting the client code.
-> * Supports open/closed principle by allowing new handlers to be added without modifying existing code.
+Let's consider a scenario where we're building a virtual world simulation game. The game world contains various types of trees, each with different attributes. Each tree has its position, size, and type. However, the appearance of the leaves and the trunk's texture can be shared among multiple trees since they're identical.
 
-Let's consider a scenario where you're building a video game that involves a lot of trees in a forest. Each tree has its position, size, and type. However, the appearance of the leaves and the trunk's texture can be shared among multiple trees since they're identical.
+> **AGENDA** : Optimizing Memory Usage in a Virtual World Simulation Game; We'll use the Flyweight pattern to optimize memory usage by sharing intrinsic properties of the trees.
 
-**Step by Step Approach:**
+1. We fist **Identify Similarity**, recognize that many trees share common parts, like their leaves and trunk textures. These parts don't need to be duplicated for every tree.
 
-1. **Identify Similarity:** First, recognize that many trees share common parts, like their leaves and trunk textures. These parts don't need to be duplicated for every tree, which is where the Flyweight pattern comes in.
 
-2. **Divide into Intrinsic and Extrinsic Data:** Divide the tree properties into intrinsic (shared) and extrinsic (unique) data. Intrinsic data is the part that can be shared, like the texture of leaves or the trunk's color. Extrinsic data is unique to each tree, like its position and size.
+2. Next we **Divide into Intrinsic and Extrinsic Data:** Divide the tree properties into intrinsic (shared) and extrinsic (unique) data. Intrinsic data is the part that can be shared, like the texture of leaves or the trunk's color. Extrinsic data is unique to each tree, like its position and size.
+
 
 3. **Create Flyweight Objects:** Create a class for the shared parts of the trees, such as the texture of leaves and trunk. These are the Flyweight objects. They should have methods to modify the intrinsic data and display the part when needed.
+```TS
+interface Tree {
+  display(position: { x: number, y: number }): void;
+}
+
+class PineTree implements Tree {
+  private texture: string;
+  private color: string;
+  private health: number;
+  private age: number;
+  private canBearFruit: boolean;
+
+  constructor(texture: string, color: string, health: number, age: number, canBearFruit: boolean) {
+    this.texture = texture;
+    this.color = color;
+    this.health = health;
+    this.age = age;
+    this.canBearFruit = canBearFruit;
+  }
+
+  display(position: { x: number, y: number }): void {
+    console.log(`Displaying a pine tree at (${position.x},${position.y})`);
+    console.log(`Texture: ${this.texture}, Color: ${this.color}`);
+    console.log(`Health: ${this.health}, Age: ${this.age}`);
+    console.log(`Can Bear Fruit: ${this.canBearFruit}`);
+  }
+}
+
+class OakTree implements Tree {
+  private texture: string;
+  private color: string;
+  private health: number;
+  private age: number;
+  private canBearAcorns: boolean;
+
+  constructor(texture: string, color: string, health: number, age: number, canBearAcorns: boolean) {
+    this.texture = texture;
+    this.color = color;
+    this.health = health;
+    this.age = age;
+    this.canBearAcorns = canBearAcorns;
+  }
+
+  display(position: { x: number, y: number }): void {
+    console.log(`Displaying an oak tree at (${position.x},${position.y})`);
+    console.log(`Texture: ${this.texture}, Color: ${this.color}`);
+    console.log(`Health: ${this.health}, Age: ${this.age}`);
+    console.log(`Can Bear Acorns: ${this.canBearAcorns}`);
+  }
+}
+
+```
 
 4. **Create a Factory:** Implement a Factory or Manager class responsible for creating and managing Flyweight objects. When you need a tree in the game, the factory either retrieves an existing Flyweight object with the required texture or creates a new one if it doesn't exist.
+```TS
+class TreeTypeFactory {
+  private treeTypes: Map<string, TreeType> = new Map();
+
+  getTreeType(texture: string, color: string, health: number, age: number, canBearFruit: boolean): TreeType {
+    const key = this.getTreeTypeKey(texture, color);
+
+    if (!this.treeTypes.has(key)) {
+      this.treeTypes.set(key, new TreeType(texture, color, health, age, canBearFruit));
+    }
+
+    return this.treeTypes.get(key)!;
+  }
+
+  // ... Other methods
+}
+```
+
 
 5. **Create Tree Objects:** For each individual tree in the game, create a Tree class that holds both intrinsic and extrinsic data. The intrinsic data (shared parts) is stored by referencing the Flyweight objects created earlier.
+```TS
+const treeTypeFactory = new TreeTypeFactory();
+
+// Create trees with shared intrinsic properties
+const oakTree = {
+  treeType: treeTypeFactory.getTreeType("oakTexture", "green", 80, 50, false),
+  position: { x: 10, y: 20 },
+  size: { width: 50, height: 100 },
+};
+
+const pineTree = {
+  treeType: treeTypeFactory.getTreeType("pineTexture", "green", 100, 40, true),
+  position: { x: 30, y: 40 },
+  size: { width: 40, height: 80 },
+};
+
+// Display tree information
+console.log("Oak tree:", oakTree.treeType.getTexture(), oakTree.treeType.getColor(), oakTree.treeType.getHealth());
+console.log("Pine tree:", pineTree.treeType.getTexture(), pineTree.treeType.getColor(), pineTree.treeType.getHealth());
+```
 
 6. **Display Trees:** When displaying trees in the game, the Tree objects use their intrinsic data (shared parts) from the Flyweight objects. They combine this with their extrinsic data (position, size) to show the complete tree.
 
@@ -71,7 +150,13 @@ By using the Flyweight pattern in this scenario, you save memory and processing 
 
 ***
 
-### Variations of Chain of Responsibility Pattern
+#### How it works
+* The client code requests a flyweight object from the flyweight factory, providing it with extrinsic data (such as character position).
+* The flyweight factory checks if a flyweight object with the requested intrinsic state (e.g., font type) already exists in its pool.
+* If the flyweight object exists, the factory returns it. If not, the factory creates a new flyweight object and adds it to the pool.
+* The client uses the flyweight object to render the character, with the extrinsic data provided.
+
+### Variations of Flyweight Pattern
 
 
 ***
