@@ -138,14 +138,12 @@ const pineTree = {
   position: { x: 30, y: 40 },
   size: { width: 40, height: 80 },
 };
-
-// Display tree information
-console.log("Oak tree:", oakTree.treeType.getTexture(), oakTree.treeType.getColor(), oakTree.treeType.getHealth());
-console.log("Pine tree:", pineTree.treeType.getTexture(), pineTree.treeType.getColor(), pineTree.treeType.getHealth());
 ```
 
 6. **Display Trees:** When displaying trees in the game, the Tree objects use their intrinsic data (shared parts) from the Flyweight objects. They combine this with their extrinsic data (position, size) to show the complete tree.
+```TS
 
+```
 By using the Flyweight pattern in this scenario, you save memory and processing time. The shared parts of the trees are created only once and reused among different trees, reducing memory consumption and improving performance. This approach is especially useful when you have a large number of similar objects with common parts.
 
 ***
