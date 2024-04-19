@@ -174,3 +174,56 @@ further reading
 ### LoRAX (maintained by predibase)
 
 open source inference server,
+
+
+## Parameter efficient fine tuning.
+
+### Quantization and lowering precession 
+
+> Using quantization we can compress very large models to run on commodity hardware.
+> Model size = size ( datatype ) * num weights.
+> to train we need a larger size than model size.
+
+floating point representation,
+
+32 bits: or FP32 ->
+1 bit -> to represents sign
+8 bits to represent the major parts
+23 bits to represent the fractional part.
+
+sometimes a lot of precession isn't needed while running training or inference of the large model. so we consider using a smaller format to represent the data. so we consider (half precession) FP16 which we can use 5 bits to represent the major part and 10 bits to represent precession. smaller precession models take lesser time to train.
+
+or we can use BF16 which is brain float 16, which can use 8 bits to represent the major part and only 7 bits to represent minor part. this cause the value to no be "correct" it rounds off data. 
+
+FP32: 3.1415927
+FP16: 3.141
+BF16: 4.140625
+
+instead of using smaller and smaller floating points, we can use quantization to compress the data and pass in some metadata, which can be used to recreate the data during forward pass. this causes a small overhead on compute but a massive benefit in terms of memory.
+
+zero point quantization.
+
+overview of quantization:
+compute the min and max value of the number then compute metadata which is the scale and zero point.
+
+scale: (max - min) / 255
+zero point: min 
+
+
+quantize: (tensor - zeroPoint) / scale
+
+state = (scale , zeroPoint)
+
+this essential converts all numbers to a range of 0 to 255 unsigned integer. this is a lossy compression.
+
+to reduce the entire model a new state dictionary is used, to maintain the state of each namedParameter of the model.
+
+dequantization does have effect of the quality of the model. there are different quantization models.
+
+Optimizations: 
+
+1. Fine tune last layer
+2. Adapter layers ( leads to increased latency )
+3. prefix tuning (light weight ) ( prompting by prepending data )
+4. LoRA 
+
