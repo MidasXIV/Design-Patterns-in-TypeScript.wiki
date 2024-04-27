@@ -146,9 +146,24 @@ while (iterator.hasNext()) {
    console.log(`Playing song: ${song.name}`);
 }
 ```
+<h3 align="center">When to use Chain of responsibility pattern over <b>other patterns</b></h3>
 
 ### **When to use it over other patterns:**
 Use the iterator pattern when you need to iterate over a complex data structure and don't want to expose the underlying representation of the data structure. The iterator pattern is particularly useful when working with large datasets or hierarchical data structures.
+
+There are other patterns that are similar to the Iterator pattern, including:
+
+1. **Visitor pattern**: The Visitor pattern is similar to the Iterator pattern in that it allows you to traverse a data structure and perform operations on each element. However, the Visitor pattern is more focused on performing operations on each element, whereas the Iterator pattern is more focused on iterating over the data structure.
+2. **Composite pattern**: The Composite pattern is similar to the Iterator pattern in that it allows you to compose objects together to form a new object. However, the Composite pattern is more focused on composing objects together to form a new object, whereas the Iterator pattern is more focused on iterating over a data structure.
+3. **State pattern**: The State pattern is similar to the Iterator pattern in that it allows you to change the behavior of an object based on its state. However, the State pattern is more focused on changing the behavior of an object based on its state, whereas the Iterator pattern is more focused on iterating over a data structure.
+
+When to use the Iterator pattern over other patterns:
+
+1. **Use the Iterator pattern when you need to iterate over a complex data structure**: If you need to iterate over a complex data structure, such as a graph or a tree, the Iterator pattern is a good choice.
+2. **Use the Iterator pattern when you need to decouple the iteration logic from the data structure**: If you need to separate the iteration logic from the data structure, the Iterator pattern is a good choice.
+3. **Use the Iterator pattern when you need to support multiple iteration protocols**: If you need to support multiple iteration protocols, such as iterating over a collection of objects or iterating over a stream of data, the Iterator pattern is a good choice.
+
+In summary, the Iterator pattern is a powerful tool for iterating over complex data structures and decoupling the iteration logic from the data structure. It is similar to other patterns, such as the Visitor pattern and the Composite pattern, but it is more focused on iterating over a data structure.
 
 
 
