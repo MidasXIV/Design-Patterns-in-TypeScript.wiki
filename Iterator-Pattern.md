@@ -90,19 +90,16 @@ In this example, the `PlaylistIterator` class implements the iterator pattern, p
 **Steps to implementing the said pattern in TypeScript:**
 
 1. Define an interface for the iterator, which will specify the methods that the iterator will implement.
-2. Create a class that implements the iterator interface, which will contain the logic for iterating over the collection.
-3. Implement the `next()` method, which will return the next item in the collection.
-4. Implement the `hasNext()` method, which will check if there are more items in the collection.
-5. Implement the `remove()` method, which will remove the current item from the collection.
-
-Here's an example implementation in TypeScript:
 ```typescript
 interface Iterator<T> {
   next(): T | undefined;
   hasNext(): boolean;
   remove(): void;
 }
+```
 
+2. Create a class that implements the iterator interface, which will contain the logic for iterating over the collection.
+```typescript
 class MyIterator<T> implements Iterator<T> {
   private collection: T[];
   private index: number;
@@ -133,6 +130,13 @@ class MyIterator<T> implements Iterator<T> {
   }
 }
 ```
+
+3. Implement the `next()` method, which will return the next item in the collection.
+4. Implement the `hasNext()` method, which will check if there are more items in the collection.
+5. Implement the `remove()` method, which will remove the current item from the collection.
+
+Here's an example implementation in TypeScript:
+
 **How it works:**
 The iterator pattern works by providing a way to iterate over a collection of objects without exposing the underlying representation of the collection. The iterator class implements the `next()` method, which returns the next item in the collection, and the `hasNext()` method, which checks if there are more items in the collection. The `remove()` method is used to remove the current item from the collection.
 
