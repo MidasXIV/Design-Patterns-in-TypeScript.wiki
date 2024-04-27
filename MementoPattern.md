@@ -12,6 +12,8 @@
 > * Implement a "save" and "load" functionality for an object
 > * Implement a "snapshot" functionality for an object
 
+***
+
 ### The easiest way to understand the intent of the Memento pattern is to look at examples of where it is useful.
 
 The Memento pattern is useful in applications that require saving and restoring the state of an object, such as:
@@ -20,20 +22,22 @@ The Memento pattern is useful in applications that require saving and restoring 
 * Games that allow players to save and load their progress
 * Chat applications that allow users to save and restore their chat history
 
+***
+
 ### Steps to implementing the Memento pattern in TypeScript:
 
-Let's consider a scenario where we're building a "Digital Art Gallery" Museum; We wish to always have a snapshot of how the Museum looks, allow the curator to "undo" a proposed change or "redo" a previous action.
+Let's consider a scenario where we're building a "Digital Art Gallery" Museum; We wish to always have a snapshot of how the Museum looks, allowing the curator to "undo" a proposed change or "redo" a previous action.
 
-> **AGENDA** : Uses the Memento pattern to save the state of each exhibit at each point in time and allow the curator to undo, redo their actions.
+> **AGENDA**: Use the Memento pattern to save the state of each exhibit at each point in time and allow the curator to undo and redo their actions.
 
+1. First we define the **Memento interface** that will hold the state of the object:
+    ```typescript
+    interface Memento {
+      getState(): any;
+    }
+    ```
 
-1. Define the Memento interface that will hold the state of the object:
-```typescript
-interface Memento {
-  getState(): any;
-}
-```
-2. **Define the Originator class**: This class creates and restores mementos.
+2. Then we add methods to our **Originator class** to **set/getState**, **set/restoreMemento**.
     ```typescript
     class Exhibit {
         private state: any;
@@ -56,7 +60,7 @@ interface Memento {
     }
     ```
 
-3. **Define the Memento class**: This class will store the state of the exhibit.
+3. Next we create a concrete **Memento class** this class will store the state of the exhibit.
     ```typescript
     class ExhibitMemento {
         private state: any;
@@ -70,7 +74,8 @@ interface Memento {
         }
     }
     ```
-3. **Define the Caretaker class**: This class keeps track of mementos.
+
+4. **Optional Step** is to **define the Caretaker class**, This class keeps track of mementos. In usual cases this would be the client.
     ```typescript
     class Caretaker {
         private mementos: ExhibitMemento[] = [];
@@ -85,7 +90,7 @@ interface Memento {
     }
     ```
 
-4. **Example usage**: This demonstrates how to use the Memento pattern to save and restore the state of the exhibit.
+5. **Example usage**: This demonstrates how to use the Memento pattern to save and restore the state of the exhibit.
     ```typescript
     // Example usage
     const digitalArtGallery = new Exhibit();
@@ -127,8 +132,9 @@ interface Memento {
 
 **When to use the Memento pattern over other patterns similar to it:**
 
-* Use the Memento pattern when you need to save and restore the state of an object, and you don't care about the internal implementation details of the object.
-* Use the Observer pattern when you need to notify other objects about changes to the state of an object.
-* Use the Command pattern when you need to encapsulate a request as an object, and you don't care about the internal implementation details of the object.
+The Memento pattern is particularly useful when you need to capture the internal state of an object in such a way that it can be restored to that state later. While there are other patterns that might seem similar in concept, such as Command each serves a different purpose. Here's when you might choose the Memento pattern over other similar patterns:
+
+* Memento vs. Command Pattern:
+**Command Pattern** is a popular pattern to implement undo, redo functionality, but the command pattern is more about encapsulating a request as an object, allowing for parameterization of clients with queues, requests, and operations. While it can be used for undo functionality, it's focused on encapsulating actions rather than states. **Memento Pattern** although similar captures the internal state of an object without exposing its implementation details. It's mainly concerned with capturing and restoring the state.
 
 Note that the Memento pattern is often used in combination with other design patterns, such as the Observer pattern, to implement undo/redo functionality.
