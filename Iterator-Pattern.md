@@ -16,7 +16,7 @@ Before we jump into a practical example it is necessary to understand why we nee
 
 **Decoupling / Improved maintainability / Abstraction / Flexibility:** The iterator is decoupled from the specific implementation of the data structure, making it easier to change the data structure or switch to a different implementation. We can store our data as an array or a linked list or anything else, it doesn't matter as the iterator provides an abstraction layer between the data structure and the code that uses the data, making it easier to switch between different implementations. As the iterator is responsible for traversing through the data and the rest of system is unaffected. The iterator makes it easier to modify or replace the data structure without affecting the code that uses the data.
 
-**Steps to implementing the iterator pattern in TypeScript:**
+### Here are the steps to implement the Iterator pattern:
 
 first we understand the moving parts in the Iterator pattern:
 
@@ -27,8 +27,6 @@ first we understand the moving parts in the Iterator pattern:
 3. **Concrete Iterator**: This is a subclass of the Iterator class that is specific to the Aggregate class. The Concrete Iterator class provides the implementation of the iteration logic for the specific Aggregate class.
 
 4. **Client**: This is the class that uses the Iterator pattern to iterate over the data structure. The Client class uses the Iterator object to iterate over the data structure.
-
-### Here are the steps to implement the Iterator pattern:
 
 > **AGENDA** : Use the iterator pattern to hide the underlying representation of the collection/data, from the means of accessing the collection/data. Iterator pattern uses stand-alone objects called **iterators** which has methods for iterating over the data structure. 
 >
