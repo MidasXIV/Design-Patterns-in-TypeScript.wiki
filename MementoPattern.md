@@ -30,14 +30,14 @@ Let's consider a scenario where we're building a "Digital Art Gallery" Museum; W
 
 > **AGENDA**: Use the Memento pattern to save the state of each exhibit at each point in time and allow the curator to undo and redo their actions.
 
-1. First we define the **Memento interface** that will hold the state of the object:
+1. First we define the **Memento interface** that will hold the state of the object, this step is more of a prerequisite, Memento's usually have only 1 method `getState`.
     ```typescript
     interface Memento {
       getState(): any;
     }
     ```
 
-2. Then we add methods to our **Originator class** to **set/getState**, **set/restoreMemento**.
+2. Then we add methods to our **Originator class** to **set/getState**, **set/restoreMemento**. The Originator class is the class whose state is to be saved.
     ```typescript
     class Exhibit {
         private state: any;
