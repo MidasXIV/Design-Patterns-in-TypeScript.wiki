@@ -16,82 +16,9 @@ Before we jump into a practical example it is necessary to understand why we nee
 
 **Decoupling / Improved maintainability / Abstraction / Flexibility:** The iterator is decoupled from the specific implementation of the data structure, making it easier to change the data structure or switch to a different implementation. We can store our data as an array or a linked list or anything else, it doesn't matter as the iterator provides an abstraction layer between the data structure and the code that uses the data, making it easier to switch between different implementations. As the iterator is responsible for traversing through the data and the rest of system is unaffected. The iterator makes it easier to modify or replace the data structure without affecting the code that uses the data.
 
-For example, imagine you're working on a project that requires you to iterate over a large dataset. You might start by using an array to store the data, but later decide to switch to a more efficient data structure like a linked list. By using an iterator that hides the underlying representation of the collection, you can switch between these different implementations without having to modify the iterator code.
+**Steps to implementing the iterator pattern in TypeScript:**
 
-**Code Example:**
-```java
-// Playlist interface
-public interface Playlist {
-    Iterator<Song> iterator();
-}
-
-// Song class
-public class Song {
-    private String title;
-    private String artist;
-
-    public Song(String title, String artist) {
-        this.title = title;
-        this.artist = artist;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getArtist() {
-        return artist;
-    }
-}
-
-// Iterator class
-public class PlaylistIterator implements Iterator<Song> {
-    private Playlist playlist;
-    private Iterator<Song> innerIterator;
-
-    public PlaylistIterator(Playlist playlist) {
-        this.playlist = playlist;
-        this.innerIterator = playlist.iterator();
-    }
-
-    public boolean hasNext() {
-        return innerIterator.hasNext();
-    }
-
-    public Song next() {
-        return innerIterator.next();
-    }
-
-    public void remove() {
-        innerIterator.remove();
-    }
-}
-
-// Playlist implementation
-public class SimplePlaylist implements Playlist {
-    private List<Song> songs;
-
-    public SimplePlaylist() {
-        songs = new ArrayList<>();
-    }
-
-    public Iterator<Song> iterator() {
-        return new PlaylistIterator(this);
-    }
-
-    public void addSong(Song song) {
-        songs.add(song);
-    }
-}
-```
-In this example, the `PlaylistIterator` class implements the iterator pattern, providing a way to iterate over the songs in a playlist. The `SimplePlaylist` class implements the `Playlist` interface, providing a simple implementation of a playlist that uses an array to store songs. The `PlaylistIterator` class is decoupled from the specific implementation of the playlist data structure, making it easier to switch to a different implementation or modify the playlist data structure. 
-
-***
-
-
-**Steps to implementing the said pattern in TypeScript:**
-
-Here are the moving parts in the Iterator pattern:
+first we understand the moving parts in the Iterator pattern:
 
 1. **Aggregate**: This is the class that contains the data structure that needs to be iterated over. The Aggregate class provides a method to create an Iterator object.
 
@@ -101,84 +28,117 @@ Here are the moving parts in the Iterator pattern:
 
 4. **Client**: This is the class that uses the Iterator pattern to iterate over the data structure. The Client class uses the Iterator object to iterate over the data structure.
 
-Here are the steps to implement the Iterator pattern:
+### Here are the steps to implement the Iterator pattern:
 
-Step 1: Define the Aggregate class:
+> **AGENDA** : Use the iterator pattern to hide the underlying representation of the collection/data, from the means of accessing the collection/data. Iterator pattern uses stand-alone objects called **iterators** which has methods for iterating over the data structure. 
+>
+> * Provides flexibility to dynamically change the iterator or add new iterators without affecting the client code.
+> * Supports open/closed principle by allowing new iterators to be added without modifying existing code.
+
+**Step 1: Define the Aggregate class:**
 
 * Create a class that contains the data structure that needs to be iterated over.
 * Define a method to create an Iterator object.
+
+```typescript
+class Playlist {
+  private songs: Song[];
+
+  constructor(songs: Song[]) {
+    this.songs = songs;
+  }
+
+  public iterator(): PlaylistIterator {
+    return new PlaylistIterator(this.songs);
+  }
+}
+```
 
 Step 2: Define the Iterator interface:
 
 * Create an interface that defines the methods for iterating over the data structure.
 * The methods should include `hasNext()` and `next()`.
 
+```typescript
+interface Iterator<T> {
+  hasNext(): boolean;
+  next(): T;
+}
+```
+
 Step 3: Define the Concrete Iterator class:
 
 * Create a subclass of the Iterator class that is specific to the Aggregate class.
 * Implement the iteration logic for the specific Aggregate class.
+
+```typescript
+class PlaylistIterator implements Iterator<Song> {
+  private songs: Song[];
+  private index: number;
+
+  constructor(songs: Song[]) {
+    this.songs = songs;
+    this.index = 0;
+  }
+
+  public hasNext(): boolean {
+    return this.index < this.songs.length;
+  }
+
+  public next(): Song {
+    return this.songs[this.index++];
+  }
+}
+```
 
 Step 4: Implement the Aggregate class:
 
 * Implement the method to create an Iterator object.
 * Use the Concrete Iterator class to iterate over the data structure.
 
+```typescript
+class Playlist {
+  private songs: Song[];
+
+  constructor(songs: Song[]) {
+    this.songs = songs;
+  }
+
+  public iterator(): PlaylistIterator {
+    return new PlaylistIterator(this.songs);
+  }
+}
+```
+
 Step 5: Implement the Client class:
 
 * Use the Iterator object to iterate over the data structure.
-* Use the `hasNext()` and `next()` methods to iterate over the data structure.
+* Use the `hasNext()` and `next()` methods to iterate over the data structur
 
-Here's an example of how to implement the Iterator pattern in Java:
-
-```java
-// Aggregate class
-public class Playlist {
-    private Song[] songs;
-
-    public Playlist(Song[] songs) {
-        this.songs = songs;
+```typescript
+class MusicPlayer {
+  public playMusic(playlist: Playlist) {
+    const iterator = playlist.iterator();
+    while (iterator.hasNext()) {
+      const song = iterator.next();
+      console.log(`Playing song: ${song.name}`);
     }
-
-    public PlaylistIterator iterator() {
-        return new PlaylistIterator(songs);
-    }
+  }
 }
+```
 
-// Iterator interface
-public interface Iterator<T> {
-    boolean hasNext();
-    T next();
-}
+**Example usage**
 
-// Concrete Iterator class
-public class PlaylistIterator implements Iterator<Song> {
-    private Song[] songs;
-    private int index;
+```typescript
+const songs: Song[] = [
+  { name: 'Song 1' },
+  { name: 'Song 2' },
+  { name: 'Song 3' },
+];
 
-    public PlaylistIterator(Song[] songs) {
-        this.songs = songs;
-        this.index = 0;
-    }
-
-    public boolean hasNext() {
-        return index < songs.length;
-    }
-
-    public Song next() {
-        return songs[index++];
-    }
-}
-
-// Client class
-public class MusicPlayer {
-    public void playMusic(Playlist playlist) {
-        Iterator<Song> iterator = playlist.iterator();
-        while (iterator.hasNext()) {
-            Song song = iterator.next();
-            System.out.println("Playing song: " + song.getName());
-        }
-    }
-}
+const playlist = new Playlist(songs);
+const musicPlayer = new MusicPlayer();
+musicPlayer.playMusic(playlist);
 ```
 
 In this example, the `Playlist` class is the Aggregate class, the `Iterator` interface is the Iterator interface, the `PlaylistIterator` class is the Concrete Iterator class, and the `MusicPlayer` class is the Client class.
