@@ -2,24 +2,90 @@
   <h1 align="center">Iterator Pattern</h1>
 </p>
 
-> The Chain of Responsibility is a behavioral design pattern that allows you to create a chain of objects, where each object has the ability to handle a certain type of request or task. The request is passed through the chain until it is handled by an appropriate handler or until the end of the chain is reached.
+> The iterator pattern is a behavioral design pattern that allows you to traverse a collection of objects without exposing its underlying representation. It's useful when you need to iterate over a complex data structure, such as a list or a tree, without having to modify the underlying structure.
 
-In essence, it let's you pass requests along a chain of handlers; Upon receiving a request, each handler decides either to process the request or to pass it to the next handler in the chain.
+Think of the iterator pattern when you're working with complex data structures and need to iterate over them in a specific way. For example, when you're working with a large dataset and need to process each item in a specific order, or when you're working with a hierarchical data structure and need to traverse it recursively.
 
 ***
 
-(sigh) Fine, I'll get to it. But can I at least get a cup of coffee first? Ugh, I'm still trying to shake off the stress of that awful traffic jam.
+### The easiest way to understand the intent of the Iterator pattern is to look at examples of where it is useful.
 
-Now, let's get to the iterator design pattern. *takes a deep breath*
+The iterator pattern is commonly used when working with a database, you might use an iterator to iterate over a large dataset without having to load the entire dataset into memory. 
 
-**Description:**
-The iterator pattern is a behavioral design pattern that allows you to traverse a collection of objects without exposing its underlying representation. It's useful when you need to iterate over a complex data structure, such as a list or a tree, without having to modify the underlying structure.
+Before we jump into a practical example it is necessary to understand why we need an iterator to traverse a complex data structure. 
 
-**When to think of it:**
-Think of the iterator pattern when you're working with complex data structures and need to iterate over them in a specific way. For example, when you're working with a large dataset and need to process each item in a specific order, or when you're working with a hierarchical data structure and need to traverse it recursively.
+**Decoupling / Improved maintainability / Abstraction / Flexibility:** The iterator is decoupled from the specific implementation of the data structure, making it easier to change the data structure or switch to a different implementation. We can store our data as an array or a linked list or anything else, it doesn't matter as the iterator provides an abstraction layer between the data structure and the code that uses the data, making it easier to switch between different implementations. As the iterator is responsible for traversing through the data and the rest of system is unaffected. The iterator makes it easier to modify or replace the data structure without affecting the code that uses the data.
 
-**Examples:**
-The iterator pattern is commonly used in programming languages that support iterators, such as Java and C#. For example, when working with a database, you might use an iterator to iterate over a large dataset without having to load the entire dataset into memory.
+**Code Example:**
+```java
+// Playlist interface
+public interface Playlist {
+    Iterator<Song> iterator();
+}
+
+// Song class
+public class Song {
+    private String title;
+    private String artist;
+
+    public Song(String title, String artist) {
+        this.title = title;
+        this.artist = artist;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getArtist() {
+        return artist;
+    }
+}
+
+// Iterator class
+public class PlaylistIterator implements Iterator<Song> {
+    private Playlist playlist;
+    private Iterator<Song> innerIterator;
+
+    public PlaylistIterator(Playlist playlist) {
+        this.playlist = playlist;
+        this.innerIterator = playlist.iterator();
+    }
+
+    public boolean hasNext() {
+        return innerIterator.hasNext();
+    }
+
+    public Song next() {
+        return innerIterator.next();
+    }
+
+    public void remove() {
+        innerIterator.remove();
+    }
+}
+
+// Playlist implementation
+public class SimplePlaylist implements Playlist {
+    private List<Song> songs;
+
+    public SimplePlaylist() {
+        songs = new ArrayList<>();
+    }
+
+    public Iterator<Song> iterator() {
+        return new PlaylistIterator(this);
+    }
+
+    public void addSong(Song song) {
+        songs.add(song);
+    }
+}
+```
+In this example, the `PlaylistIterator` class implements the iterator pattern, providing a way to iterate over the songs in a playlist. The `SimplePlaylist` class implements the `Playlist` interface, providing a simple implementation of a playlist that uses an array to store songs. The `PlaylistIterator` class is decoupled from the specific implementation of the playlist data structure, making it easier to switch to a different implementation or modify the playlist data structure.
+
+***
+
 
 **Steps to implementing the said pattern in TypeScript:**
 
@@ -101,75 +167,3 @@ Here's a more practical example of the iterator pattern in a programming setting
 
 **Benefits:**
 
-1. **Decoupling:** The iterator is decoupled from the specific implementation of the playlist data structure, making it easier to change the data structure or switch to a different implementation.
-2. **Abstraction:** The iterator provides an abstraction layer between the playlist data structure and the code that uses the playlist, making it easier to switch between different playlist implementations.
-3. **Flexibility:** The iterator can be used with different types of playlists, such as a simple array or a complex graph-based playlist.
-4. **Improved maintainability:** The iterator makes it easier to modify or replace the playlist data structure without affecting the code that uses the playlist.
-
-**Code Example:**
-```java
-// Playlist interface
-public interface Playlist {
-    Iterator<Song> iterator();
-}
-
-// Song class
-public class Song {
-    private String title;
-    private String artist;
-
-    public Song(String title, String artist) {
-        this.title = title;
-        this.artist = artist;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getArtist() {
-        return artist;
-    }
-}
-
-// Iterator class
-public class PlaylistIterator implements Iterator<Song> {
-    private Playlist playlist;
-    private Iterator<Song> innerIterator;
-
-    public PlaylistIterator(Playlist playlist) {
-        this.playlist = playlist;
-        this.innerIterator = playlist.iterator();
-    }
-
-    public boolean hasNext() {
-        return innerIterator.hasNext();
-    }
-
-    public Song next() {
-        return innerIterator.next();
-    }
-
-    public void remove() {
-        innerIterator.remove();
-    }
-}
-
-// Playlist implementation
-public class SimplePlaylist implements Playlist {
-    private List<Song> songs;
-
-    public SimplePlaylist() {
-        songs = new ArrayList<>();
-    }
-
-    public Iterator<Song> iterator() {
-        return new PlaylistIterator(this);
-    }
-
-    public void addSong(Song song) {
-        songs.add(song);
-    }
-}
-```
-In this example, the `PlaylistIterator` class implements the iterator pattern, providing a way to iterate over the songs in a playlist. The `SimplePlaylist` class implements the `Playlist` interface, providing a simple implementation of a playlist that uses an array to store songs. The `PlaylistIterator` class is decoupled from the specific implementation of the playlist data structure, making it easier to switch to a different implementation or modify the playlist data structure.
