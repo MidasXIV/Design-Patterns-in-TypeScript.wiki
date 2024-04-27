@@ -16,6 +16,11 @@ Before we jump into a practical example it is necessary to understand why we nee
 
 **Decoupling / Improved maintainability / Abstraction / Flexibility:** The iterator is decoupled from the specific implementation of the data structure, making it easier to change the data structure or switch to a different implementation. We can store our data as an array or a linked list or anything else, it doesn't matter as the iterator provides an abstraction layer between the data structure and the code that uses the data, making it easier to switch between different implementations. As the iterator is responsible for traversing through the data and the rest of system is unaffected. The iterator makes it easier to modify or replace the data structure without affecting the code that uses the data.
 
+**How it works:**
+The iterator pattern works by providing a way to iterate over a collection of objects without exposing the underlying representation of the collection. The iterator class implements the `next()` method, which returns the next item in the collection, and the `hasNext()` method, which checks if there are more items in the collection. The `remove()` method is used to remove the current item from the collection.
+
+***
+
 ### Here are the steps to implement the Iterator pattern:
 
 first we understand the moving parts in the Iterator pattern:
@@ -27,6 +32,7 @@ first we understand the moving parts in the Iterator pattern:
 3. **Concrete Iterator**: This is a subclass of the Iterator class that is specific to the Aggregate class. The Concrete Iterator class provides the implementation of the iteration logic for the specific Aggregate class.
 
 4. **Client**: This is the class that uses the Iterator pattern to iterate over the data structure. The Client class uses the Iterator object to iterate over the data structure.
+
 
 > **AGENDA** : Use the iterator pattern to hide the underlying representation of the collection/data, from the means of accessing the collection/data. Iterator pattern uses stand-alone objects called **iterators** which has methods for iterating over the data structure. 
 >
@@ -127,35 +133,19 @@ Step 5: Implement the Client class:
 * Use the `hasNext()` and `next()` methods to iterate over the data structur
 
 ```typescript
-class MusicPlayer {
-  public playMusic(playlist: Playlist) {
-    const iterator = playlist.iterator();
-    while (iterator.hasNext()) {
-      const song = iterator.next();
-      console.log(`Playing song: ${song.name}`);
-    }
-  }
-}
-```
-
-**Example usage**
-
-```typescript
 const songs: Song[] = [
   { name: 'Song 1' },
   { name: 'Song 2' },
   { name: 'Song 3' },
 ];
 
-const playlist = new Playlist(songs);
-const musicPlayer = new MusicPlayer();
-musicPlayer.playMusic(playlist);
+const aggregate = new MyAggregate(songs);
+const iterator = aggregate.iterator();
+while (iterator.hasNext()) {
+   const song = iterator.next();
+   console.log(`Playing song: ${song.name}`);
+}
 ```
-
-In this example, the `Playlist` class is the Aggregate class, the `Iterator` interface is the Iterator interface, the `PlaylistIterator` class is the Concrete Iterator class, and the `MusicPlayer` class is the Client class.
-
-### **How it works:**
-The iterator pattern works by providing a way to iterate over a collection of objects without exposing the underlying representation of the collection. The iterator class implements the `next()` method, which returns the next item in the collection, and the `hasNext()` method, which checks if there are more items in the collection. The `remove()` method is used to remove the current item from the collection.
 
 ### **When to use it over other patterns:**
 Use the iterator pattern when you need to iterate over a complex data structure and don't want to expose the underlying representation of the data structure. The iterator pattern is particularly useful when working with large datasets or hierarchical data structures.
