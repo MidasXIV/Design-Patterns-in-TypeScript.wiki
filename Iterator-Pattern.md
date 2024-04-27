@@ -91,6 +91,97 @@ In this example, the `PlaylistIterator` class implements the iterator pattern, p
 
 **Steps to implementing the said pattern in TypeScript:**
 
+Here are the moving parts in the Iterator pattern:
+
+1. **Aggregate**: This is the class that contains the data structure that needs to be iterated over. The Aggregate class provides a method to create an Iterator object.
+
+2. **Iterator**: This is the class that implements the iteration logic. The Iterator class provides methods to iterate over the data structure, such as `hasNext()` and `next()`.
+
+3. **Concrete Iterator**: This is a subclass of the Iterator class that is specific to the Aggregate class. The Concrete Iterator class provides the implementation of the iteration logic for the specific Aggregate class.
+
+4. **Client**: This is the class that uses the Iterator pattern to iterate over the data structure. The Client class uses the Iterator object to iterate over the data structure.
+
+Here are the steps to implement the Iterator pattern:
+
+Step 1: Define the Aggregate class:
+
+* Create a class that contains the data structure that needs to be iterated over.
+* Define a method to create an Iterator object.
+
+Step 2: Define the Iterator interface:
+
+* Create an interface that defines the methods for iterating over the data structure.
+* The methods should include `hasNext()` and `next()`.
+
+Step 3: Define the Concrete Iterator class:
+
+* Create a subclass of the Iterator class that is specific to the Aggregate class.
+* Implement the iteration logic for the specific Aggregate class.
+
+Step 4: Implement the Aggregate class:
+
+* Implement the method to create an Iterator object.
+* Use the Concrete Iterator class to iterate over the data structure.
+
+Step 5: Implement the Client class:
+
+* Use the Iterator object to iterate over the data structure.
+* Use the `hasNext()` and `next()` methods to iterate over the data structure.
+
+Here's an example of how to implement the Iterator pattern in Java:
+
+```java
+// Aggregate class
+public class Playlist {
+    private Song[] songs;
+
+    public Playlist(Song[] songs) {
+        this.songs = songs;
+    }
+
+    public PlaylistIterator iterator() {
+        return new PlaylistIterator(songs);
+    }
+}
+
+// Iterator interface
+public interface Iterator<T> {
+    boolean hasNext();
+    T next();
+}
+
+// Concrete Iterator class
+public class PlaylistIterator implements Iterator<Song> {
+    private Song[] songs;
+    private int index;
+
+    public PlaylistIterator(Song[] songs) {
+        this.songs = songs;
+        this.index = 0;
+    }
+
+    public boolean hasNext() {
+        return index < songs.length;
+    }
+
+    public Song next() {
+        return songs[index++];
+    }
+}
+
+// Client class
+public class MusicPlayer {
+    public void playMusic(Playlist playlist) {
+        Iterator<Song> iterator = playlist.iterator();
+        while (iterator.hasNext()) {
+            Song song = iterator.next();
+            System.out.println("Playing song: " + song.getName());
+        }
+    }
+}
+```
+
+In this example, the `Playlist` class is the Aggregate class, the `Iterator` interface is the Iterator interface, the `PlaylistIterator` class is the Concrete Iterator class, and the `MusicPlayer` class is the Client class.
 1. Define an interface for the iterator, which will specify the methods that the iterator will implement.
 ```typescript
 interface Iterator<T> {
