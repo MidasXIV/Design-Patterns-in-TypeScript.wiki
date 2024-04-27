@@ -2,9 +2,10 @@
   <h1 align="center">Iterator Pattern</h1>
 </p>
 
-> The iterator pattern is a behavioral design pattern that allows you to traverse a collection of objects without exposing its underlying representation. It's useful when you need to iterate over a complex data structure, such as a list or a tree, without having to modify the underlying structure.
+> The iterator pattern is a behavioral design pattern that allows you to traverse a collection of objects without exposing its underlying representation.
+It's useful when you need to process complex data structures, such as lists or trees, in a specific way. This pattern helps you decouple the iteration logic from the data structure, making it easier to change the underlying structure without affecting the iteration logic.
 
-Think of the iterator pattern when you're working with complex data structures and need to iterate over them in a specific way. For example, when you're working with a large dataset and need to process each item in a specific order, or when you're working with a hierarchical data structure and need to traverse it recursively.
+Think of the iterator pattern when you're working with complex data structures and need to iterate over them in a specific way, but you anticipate the way in which the data structured is composed my change. For example, when you're working with a large dataset and need to process each item in a specific order, you currently store these data structures as a list but in future you can use a graph based structure to store data. The entire system need not change because the data structure changes.
 
 ***
 
@@ -16,12 +17,14 @@ Before we jump into a practical example it is necessary to understand why we nee
 
 **Decoupling / Improved maintainability / Abstraction / Flexibility:** The iterator is decoupled from the specific implementation of the data structure, making it easier to change the data structure or switch to a different implementation. We can store our data as an array or a linked list or anything else, it doesn't matter as the iterator provides an abstraction layer between the data structure and the code that uses the data, making it easier to switch between different implementations. As the iterator is responsible for traversing through the data and the rest of system is unaffected. The iterator makes it easier to modify or replace the data structure without affecting the code that uses the data.
 
-**How it works:**
-The iterator pattern works by providing a way to iterate over a collection of objects without exposing the underlying representation of the collection. The iterator class implements the `next()` method, which returns the next item in the collection, and the `hasNext()` method, which checks if there are more items in the collection. The `remove()` method is used to remove the current item from the collection.
-
 ***
 
 ### Here are the steps to implement the Iterator pattern:
+
+> **AGENDA** : Use the iterator pattern to hide the underlying representation of the collection/data, from the means of accessing the collection/data. Iterator pattern uses stand-alone objects called **iterators** which has methods for iterating over the data structure. 
+>
+> * Provides flexibility to dynamically change the iterator or add new iterators without affecting the client code.
+> * Supports open/closed principle by allowing new iterators to be added without modifying existing code.
 
 first we understand the moving parts in the Iterator pattern:
 
@@ -32,12 +35,6 @@ first we understand the moving parts in the Iterator pattern:
 3. **Concrete Iterator**: This is a subclass of the Iterator class that is specific to the Aggregate class. The Concrete Iterator class provides the implementation of the iteration logic for the specific Aggregate class.
 
 4. **Client**: This is the class that uses the Iterator pattern to iterate over the data structure. The Client class uses the Iterator object to iterate over the data structure.
-
-
-> **AGENDA** : Use the iterator pattern to hide the underlying representation of the collection/data, from the means of accessing the collection/data. Iterator pattern uses stand-alone objects called **iterators** which has methods for iterating over the data structure. 
->
-> * Provides flexibility to dynamically change the iterator or add new iterators without affecting the client code.
-> * Supports open/closed principle by allowing new iterators to be added without modifying existing code.
 
 **Step 1: Define the Aggregate class:**
 
@@ -146,10 +143,11 @@ while (iterator.hasNext()) {
    console.log(`Playing song: ${song.name}`);
 }
 ```
-<h3 align="center">When to use Chain of responsibility pattern over <b>other patterns</b></h3>
+> In future if the data structure changes, a new **iterator** will need to be written specifically for the new **data structure** and be used in the **aggregate**, the client code will remain unchanged!
 
-### **When to use it over other patterns:**
-Use the iterator pattern when you need to iterate over a complex data structure and don't want to expose the underlying representation of the data structure. The iterator pattern is particularly useful when working with large datasets or hierarchical data structures.
+***
+
+<h3 align="center">When to use Chain of responsibility pattern over <b>other patterns</b></h3>
 
 There are other patterns that are similar to the Iterator pattern, including:
 
