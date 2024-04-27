@@ -41,15 +41,15 @@ first we understand the moving parts in the Iterator pattern:
 * Define a method to create an Iterator object.
 
 ```typescript
-class Playlist {
-  private songs: Song[];
+class Aggregate {
+  private collection: T[];
 
-  constructor(songs: Song[]) {
-    this.songs = songs;
+  constructor(collection: T[]) {
+    this.collection = collection;
   }
 
-  public iterator(): PlaylistIterator {
-    return new PlaylistIterator(this.songs);
+  public iterator(): Iterator {
+    return new Iterator(this.collection);
   }
 }
 ```
@@ -61,8 +61,9 @@ Step 2: Define the Iterator interface:
 
 ```typescript
 interface Iterator<T> {
+  next(): T | undefined;
   hasNext(): boolean;
-  next(): T;
+  remove(): void;
 }
 ```
 
@@ -72,21 +73,33 @@ Step 3: Define the Concrete Iterator class:
 * Implement the iteration logic for the specific Aggregate class.
 
 ```typescript
-class PlaylistIterator implements Iterator<Song> {
-  private songs: Song[];
+class MyIterator<T> implements Iterator<T> {
+  private collection: T[];
   private index: number;
 
-  constructor(songs: Song[]) {
-    this.songs = songs;
+  constructor(collection: T[]) {
+    this.collection = collection;
     this.index = 0;
   }
 
-  public hasNext(): boolean {
-    return this.index < this.songs.length;
+  next(): T | undefined {
+    if (!this.hasNext()) {
+      return undefined;
+    }
+    const item = this.collection[this.index];
+    this.index++;
+    return item;
   }
 
-  public next(): Song {
-    return this.songs[this.index++];
+  hasNext(): boolean {
+    return this.index < this.collection.length;
+  }
+
+  remove(): void {
+    if (!this.hasNext()) {
+      throw new Error("Cannot remove from an empty iterator");
+    }
+    this.collection.splice(this.index - 1, 1);
   }
 }
 ```
@@ -97,15 +110,15 @@ Step 4: Implement the Aggregate class:
 * Use the Concrete Iterator class to iterate over the data structure.
 
 ```typescript
-class Playlist {
-  private songs: Song[];
+class MyAggregate {
+  private collection: T[];
 
-  constructor(songs: Song[]) {
-    this.songs = songs;
+  constructor(collection: T[]) {
+    this.collection = collection;
   }
 
-  public iterator(): PlaylistIterator {
-    return new PlaylistIterator(this.songs);
+  public iterator(): MyIterator {
+    return new MyIterator(this.collection);
   }
 }
 ```
@@ -142,58 +155,11 @@ musicPlayer.playMusic(playlist);
 ```
 
 In this example, the `Playlist` class is the Aggregate class, the `Iterator` interface is the Iterator interface, the `PlaylistIterator` class is the Concrete Iterator class, and the `MusicPlayer` class is the Client class.
-1. Define an interface for the iterator, which will specify the methods that the iterator will implement.
-```typescript
-interface Iterator<T> {
-  next(): T | undefined;
-  hasNext(): boolean;
-  remove(): void;
-}
-```
 
-2. Create a class that implements the iterator interface, which will contain the logic for iterating over the collection.
-```typescript
-class MyIterator<T> implements Iterator<T> {
-  private collection: T[];
-  private index: number;
-
-  constructor(collection: T[]) {
-    this.collection = collection;
-    this.index = 0;
-  }
-
-  next(): T | undefined {
-    if (!this.hasNext()) {
-      return undefined;
-    }
-    const item = this.collection[this.index];
-    this.index++;
-    return item;
-  }
-
-  hasNext(): boolean {
-    return this.index < this.collection.length;
-  }
-
-  remove(): void {
-    if (!this.hasNext()) {
-      throw new Error("Cannot remove from an empty iterator");
-    }
-    this.collection.splice(this.index - 1, 1);
-  }
-}
-```
-
-3. Implement the `next()` method, which will return the next item in the collection.
-4. Implement the `hasNext()` method, which will check if there are more items in the collection.
-5. Implement the `remove()` method, which will remove the current item from the collection.
-
-Here's an example implementation in TypeScript:
-
-**How it works:**
+### **How it works:**
 The iterator pattern works by providing a way to iterate over a collection of objects without exposing the underlying representation of the collection. The iterator class implements the `next()` method, which returns the next item in the collection, and the `hasNext()` method, which checks if there are more items in the collection. The `remove()` method is used to remove the current item from the collection.
 
-**When to use it over other patterns:**
+### **When to use it over other patterns:**
 Use the iterator pattern when you need to iterate over a complex data structure and don't want to expose the underlying representation of the data structure. The iterator pattern is particularly useful when working with large datasets or hierarchical data structures.
 
 
