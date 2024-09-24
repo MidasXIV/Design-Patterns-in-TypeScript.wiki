@@ -36,3 +36,17 @@ To build the foundational components of an agentic RAG system, start by designin
 
 5. **Define Router Query Engine**:  
    The router query engine integrates all of the above elements. It decides which query engine to delegate a particular task to, based on the nature of the query, the metadata, and the available tools.
+
+***
+
+## Tool Calling
+* Tool calling enables LLMs to  interact wit external environments through a dynamic interface where tool calling not only helps choosing the appropriate tool but also infer necessary arguments for execution.
+* In standard RAG, LLMs are mainly used for synthesis of information only.
+* Tool calling enables LLMs to interact with external environments through a dynamic interface where too calling not only helps choosing the appropriate tool but also infer necessary arguments for execution.
+* In standard RAG, LLMs are mainly used for synthesis of information only.
+* Tool calling adds a layer of query understanding on top of a RAG pipeline, enable users to ask complex queries and get back more precise results.
+
+Routing is a simplified version of tool calling.
+
+We can also perform search on specific nodes of the vector index using the metadata properties assigned to the node
+
