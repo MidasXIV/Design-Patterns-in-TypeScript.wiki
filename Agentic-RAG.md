@@ -50,3 +50,15 @@ Routing is a simplified version of tool calling.
 
 We can also perform search on specific nodes of the vector index using the metadata properties assigned to the node
 
+## Building an Agent Reasoning Loop
+
+An agent in LlamaIndex consists of "agent worker" and "agent runner" 
+AgentRunner is the task orchestrator, agentState: mapping from task_id to taskstate. Taskstate, task, completed steps, step queue. Memory, Conversation memory. has Memory
+AgentWorker, task reasoning and execution, tools: vector tool and summary tool. is the LLM to use.
+
+
+Agent Control
+Key benefits
+* Decoupling of task creation and execution: users gain the flexibility to schedule task execution according to their needs
+* Enhanced Debuggability: Offers deeper insights into each step of the execution process, improving troubleshooting capabilities.
+* Steerability: Allows users to directly modify intermediate steps and incorporate human feedback for refined control.
